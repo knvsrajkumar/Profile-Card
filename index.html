@@ -1,0 +1,162 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f4f7fb" />
+  <title>Raj Kumar — Software Engineer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #172033;
+      --muted: #68758b;
+      --accent: #4968e8;
+      --accent-dark: #3652cf;
+      --soft: #edf1ff;
+      --border: #e7ebf3;
+      --shadow: 0 24px 70px rgba(31, 47, 91, .12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 32px 18px;
+      background: radial-gradient(ellipse at 50% 0%, #e5ebff 0, var(--bg) 58%);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      transition: background .25s, color .25s;
+    }
+    body.dark {
+      color-scheme: dark;
+      --bg: #101522;
+      --card: #1a2233;
+      --text: #f0f3fa;
+      --muted: #a4aec2;
+      --accent: #91a4ff;
+      --accent-dark: #748bff;
+      --soft: #293451;
+      --border: #303b51;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .35);
+      background: radial-gradient(ellipse at 50% 0%, #202b49 0, var(--bg) 58%);
+    }
+    .card {
+      width: min(100%, 440px);
+      position: relative;
+      overflow: hidden;
+      padding: 34px;
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      text-align: center;
+      transition: background .25s, border-color .25s, transform .25s;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 7px;
+      background: linear-gradient(90deg, #6c83f4, #69c9c4);
+    }
+    .theme-toggle {
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: var(--card);
+      color: var(--text);
+      font-size: 19px;
+      cursor: pointer;
+      transition: transform .2s, background .2s, border-color .2s;
+    }
+    .theme-toggle:hover { transform: rotate(-12deg) scale(1.08); background: var(--soft); }
+    .avatar {
+      width: 122px;
+      height: 122px;
+      margin: 16px auto 22px;
+      display: grid;
+      place-items: center;
+      border: 6px solid var(--card);
+      border-radius: 50%;
+      background: linear-gradient(145deg, #dce5ff, #b8c9ff 55%, #a5e1dc);
+      box-shadow: 0 0 0 1px var(--border), 0 12px 28px rgba(73,104,232,.18);
+      color: #32499f;
+      font-size: 38px;
+      font-weight: 750;
+      letter-spacing: -2px;
+    }
+    .eyebrow { margin: 0 0 7px; color: var(--accent); font-size: 12px; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(28px, 7vw, 34px); letter-spacing: -.045em; }
+    .role { margin: 8px 0 0; color: var(--muted); font-size: 16px; font-weight: 550; }
+    .intro { max-width: 340px; margin: 22px auto 24px; color: var(--muted); font-size: 15px; line-height: 1.7; }
+    .skills { display: flex; justify-content: center; flex-wrap: wrap; gap: 9px; margin-bottom: 28px; }
+    .skill { padding: 8px 14px; border: 1px solid var(--border); border-radius: 999px; background: var(--soft); color: var(--text); font-size: 13px; font-weight: 650; }
+    .copy-button {
+      width: 100%; min-height: 48px; display: inline-flex; justify-content: center; align-items: center; gap: 9px;
+      border: 0; border-radius: 13px; background: var(--accent); color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+      box-shadow: 0 8px 18px rgba(73,104,232,.22); transition: transform .18s, background .18s, box-shadow .18s;
+    }
+    .copy-button:hover { transform: translateY(-2px); background: var(--accent-dark); box-shadow: 0 12px 22px rgba(73,104,232,.3); }
+    .copy-button:active { transform: translateY(0); }
+    .copy-button:focus-visible, .theme-toggle:focus-visible { outline: 3px solid #8fa2ff; outline-offset: 3px; }
+    .email { margin: 13px 0 0; color: var(--muted); font-size: 12px; }
+    @media (max-width: 480px) { body { padding: 20px 14px; } .card { padding: 30px 22px 26px; border-radius: 23px; } .theme-toggle { top: 17px; right: 17px; } .avatar { width: 110px; height: 110px; margin-top: 20px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <main class="card" aria-labelledby="name">
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch theme">☾</button>
+    <div class="avatar" aria-label="Profile picture placeholder">RK</div>
+    <p class="eyebrow">Hello, I’m</p>
+    <h1 id="name">Raj Kumar</h1>
+    <p class="role">Software Engineer</p>
+    <p class="intro">I’m a curious software engineer who enjoys turning thoughtful ideas into useful, reliable technology. I love learning, solving problems, and building things that make a difference.</p>
+    <div class="skills" aria-label="Technical skills">
+      <span class="skill">Java</span><span class="skill">Python</span><span class="skill">SQL</span>
+    </div>
+    <button class="copy-button" id="copyEmail" type="button"><span aria-hidden="true">✉</span><span id="copyLabel">Copy Email</span></button>
+    <p class="email">rajkumarmmr11@gmail.com</p>
+  </main>
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const copyButton = document.getElementById('copyEmail');
+    const copyLabel = document.getElementById('copyLabel');
+    const email = 'rajkumarmmr11@gmail.com';
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = document.body.classList.toggle('dark');
+      themeToggle.textContent = isDark ? '☀' : '☾';
+      themeToggle.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} mode`);
+      document.querySelector('meta[name="theme-color"]').content = isDark ? '#101522' : '#f4f7fb';
+    });
+
+    copyButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(email);
+        copyLabel.textContent = 'Email Copied!';
+      } catch {
+        const field = document.createElement('textarea');
+        field.value = email;
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.appendChild(field);
+        field.select();
+        document.execCommand('copy');
+        field.remove();
+        copyLabel.textContent = 'Email Copied!';
+      }
+      window.setTimeout(() => { copyLabel.textContent = 'Copy Email'; }, 1800);
+    });
+  </script>
+</body>
+</html>
